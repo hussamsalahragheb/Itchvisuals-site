@@ -1,0 +1,482 @@
+/* ==========================================================================
+   itch VISUALS — Inner Pages, Case Study Template & Forms
+   ========================================================================== */
+
+.nav-link.is-active {
+  color: var(--ink);
+}
+
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Subpage Editorial Hero */
+.page-hero {
+  padding-top: calc(var(--nav-height) + clamp(3rem, 7vh, 5.5rem));
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.page-hero-title {
+  margin-top: 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4.6vw, 4.75rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: var(--ink);
+  max-width: 18ch;
+}
+
+.page-hero-title .accent {
+  color: var(--accent);
+}
+
+.page-hero-lead {
+  margin-top: 1.75rem;
+  max-width: 48ch;
+  font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+/* Filter Bar (Work Archive) */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-pill {
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  transition: border-color 0.25s ease, color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.filter-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.filter-pill.is-active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Individual Case Study Page (project.html)
+   ========================================================================== */
+.case-hero {
+  padding-top: calc(var(--nav-height) + clamp(2.5rem, 6vh, 4.5rem));
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.case-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 2rem;
+  transition: color 0.25s ease;
+}
+
+.case-back-link:hover {
+  color: var(--accent);
+}
+
+.case-header-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
+  gap: 2.5rem;
+  align-items: end;
+}
+
+.case-title {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4.5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.case-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.case-fact-value {
+  font-size: 0.95rem;
+  color: var(--ink);
+  margin-top: 0.3rem;
+}
+
+.case-cover-wrap {
+  width: 100%;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.case-cover-img {
+  width: 100%;
+  max-height: 82vh;
+  object-fit: cover;
+}
+
+.case-narrative {
+  padding-block: clamp(4rem, 8vw, 7rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.case-narrative-grid {
+  display: grid;
+  grid-template-columns: 3fr 9fr;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.case-narrative-lead {
+  font-family: var(--font-grotesk);
+  font-size: clamp(1.35rem, 2.5vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  max-width: 34ch;
+}
+
+.case-narrative-cols {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem;
+}
+
+.case-note-box {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  border-left: 2px solid var(--accent);
+  background-color: var(--surface);
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+}
+
+.case-gallery-section {
+  padding-block: clamp(4rem, 8vw, 7rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.case-gallery-editorial {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.gallery-span-12 {
+  grid-column: span 12;
+}
+
+.gallery-span-6 {
+  grid-column: span 6;
+}
+
+.gallery-span-7 {
+  grid-column: span 7;
+}
+
+.gallery-span-5 {
+  grid-column: span 5;
+}
+
+.case-gallery-figure {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.case-gallery-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.case-next-section {
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.case-next-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 2.5rem;
+  align-items: center;
+  padding: 2rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: border-color 0.3s ease;
+}
+
+.case-next-card:hover {
+  border-color: var(--accent);
+}
+
+.case-next-thumb {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.case-next-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-editorial);
+}
+
+.case-next-card:hover .case-next-thumb img {
+  transform: scale(1.04);
+}
+
+/* ==========================================================================
+   Studio & Services Supporting Layouts
+   ========================================================================== */
+.editorial-band {
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.process-grid {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.process-step {
+  padding: 2rem 1.5rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.process-step-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.process-step-title {
+  font-family: var(--font-grotesk);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.process-step-copy {
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+.service-detail-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.service-detail-row {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1fr) 240px;
+  gap: 2rem;
+  align-items: start;
+  padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.service-detail-thumb {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.service-detail-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   Contact Page Form (Preserving FormSubmit.co, Fixing Native Select Arrow)
+   ========================================================================== */
+.contact-page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: start;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.form-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  background-color: #080808;
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  transition: border-color 0.25s ease;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: rgba(242, 240, 235, 0.3);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* Clean native dark select without duplicate chevrons */
+.form-select {
+  color-scheme: dark;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.form-select option {
+  background-color: #111111;
+  color: var(--ink);
+}
+
+.form-textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.trust-points {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.trust-points li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 0.96rem;
+  color: var(--ink-secondary);
+}
+
+.trust-points li::before {
+  content: "—";
+  color: var(--accent);
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 1024px) {
+  .case-header-grid,
+  .case-narrative-grid,
+  .case-next-card,
+  .contact-page-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .service-detail-row {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .service-detail-thumb {
+    max-width: 360px;
+  }
+}
+
+@media (max-width: 768px) {
+  .case-narrative-cols,
+  .form-row-2,
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-span-6,
+  .gallery-span-7,
+  .gallery-span-5 {
+    grid-column: span 12;
+  }
+}
