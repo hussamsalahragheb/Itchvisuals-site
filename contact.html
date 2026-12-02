@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact — itch VISUALS</title>
+    <meta
+      name="description"
+      content="Start a brand identity, art direction, or digital experience project with itch VISUALS (اتش فيجوالز)."
+    />
+    <meta name="theme-color" content="#080808" />
+    <link rel="icon" href="./new-logo.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/design-system.css" />
+    <link rel="stylesheet" href="./assets/pages.css" />
+  </head>
+  <body id="top">
+    <div class="intro-curtain" id="introCurtain" aria-hidden="true">
+      <div class="intro-curtain-inner">
+        <div class="intro-logo-crop"><img src="./new-logo.png" alt="" /></div>
+        <div class="intro-bar"></div>
+      </div>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+      <div class="container nav-inner">
+        <a href="./index.html" class="brand-logo-link" aria-label="itch VISUALS Home">
+          <img src="./new-logo.png" alt="itch VISUALS — اتش فيجوالز" class="brand-logo-img" />
+        </a>
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="./work.html" class="nav-link">Work</a></li>
+            <li><a href="./studio.html" class="nav-link">Studio</a></li>
+            <li><a href="./services.html" class="nav-link">Services</a></li>
+            <li><a href="./contact.html" class="nav-link is-active">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-cta-group">
+          <span class="availability-pill"><span class="availability-dot" aria-hidden="true"></span>Available for Q2/Q3</span>
+          <a href="#inquiryForm" class="nav-inquire-btn">Project Brief ↓</a>
+        </div>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+          <span>Menu</span>
+          <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <nav aria-label="Mobile Navigation">
+        <ul class="mobile-nav-list">
+          <li class="mobile-nav-item"><a href="./work.html" class="mobile-nav-link"><span>Work</span><span class="mobile-nav-index">01</span></a></li>
+          <li class="mobile-nav-item"><a href="./studio.html" class="mobile-nav-link"><span>Studio</span><span class="mobile-nav-index">02</span></a></li>
+          <li class="mobile-nav-item"><a href="./services.html" class="mobile-nav-link"><span>Services</span><span class="mobile-nav-index">03</span></a></li>
+          <li class="mobile-nav-item"><a href="./contact.html" class="mobile-nav-link"><span>Contact</span><span class="mobile-nav-index">04</span></a></li>
+        </ul>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <span class="mono-label">Direct Inquiry</span>
+        <a href="mailto:Itchvisuals@gmail.com" class="mobile-drawer-email">Itchvisuals@gmail.com</a>
+        <div class="mobile-drawer-socials">
+          <a href="https://www.behance.net/wittyvillain" target="_blank" rel="noopener noreferrer">Behance ↗</a>
+          <a href="https://instagram.com/itchvisuals" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <span class="section-index">04 / New Project Inquiry</span>
+          <h1 class="page-hero-title">Got Something Good? <span class="accent">Let's Talk.</span></h1>
+          <p class="page-hero-lead">
+            Tell us where your brand is today and where you want to take it. We reply within 24 hours with honest next steps.
+          </p>
+        </div>
+      </section>
+
+      <section class="editorial-band">
+        <div class="container">
+          <div class="contact-page-grid">
+            <div class="reveal-up">
+              <span class="mono-label">Direct Email</span>
+              <div style="margin-top: 0.75rem;">
+                <a href="mailto:Itchvisuals@gmail.com" class="contact-email-link" style="font-size: clamp(1.3rem, 2.2vw, 1.85rem);">Itchvisuals@gmail.com</a>
+              </div>
+              <div style="margin-top: 1.25rem; display:flex; align-items:center; gap:1rem;">
+                <button type="button" class="btn-ghost" id="copyEmailBtn">Copy Email</button>
+                <span class="copy-feedback" id="copyFeedback" aria-live="polite"></span>
+              </div>
+
+              <ul class="trust-points">
+                <li>Response within 24 hours</li>
+                <li>Project-based pricing — no retainer lock-in</li>
+                <li>Bilingual collaboration: English & Arabic</li>
+                <li>Based in Egypt / GCC — working worldwide</li>
+              </ul>
+
+              <div style="margin-top: 2.5rem;">
+                <span class="mono-label" style="display:block; margin-bottom: 0.75rem;">Elsewhere</span>
+                <ul class="footer-links">
+                  <li><a href="https://www.behance.net/wittyvillain" target="_blank" rel="noopener noreferrer">Behance — wittyvillain ↗</a></li>
+                  <li><a href="https://instagram.com/itchvisuals" target="_blank" rel="noopener noreferrer">Instagram — @itchvisuals ↗</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <form
+              id="inquiryForm"
+              class="contact-form reveal-up"
+              action="https://formsubmit.co/Itchvisuals@gmail.com"
+              method="POST"
+            >
+              <input type="hidden" name="_subject" value="New Project Inquiry — itch VISUALS" />
+              <input type="hidden" name="_template" value="table" />
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label class="form-label" for="fullName">Full Name *</label>
+                  <input class="form-input" id="fullName" name="name" type="text" placeholder="Your name" required />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="email">Email *</label>
+                  <input class="form-input" id="email" name="email" type="email" placeholder="you@company.com" required />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="company">Company / Brand</label>
+                <input class="form-input" id="company" name="company" type="text" placeholder="Your brand or studio name" />
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label class="form-label" for="service">Service Needed *</label>
+                  <select class="form-select" id="service" name="service" required>
+                    <option value="" disabled selected>Select a discipline</option>
+                    <option value="Brand Strategy & Identity">Brand Strategy & Identity</option>
+                    <option value="Art Direction">Art Direction</option>
+                    <option value="Digital Experiences">Digital Experiences</option>
+                    <option value="Social & Campaign Design">Social & Campaign Design</option>
+                    <option value="Motion & Visual Content">Motion & Visual Content</option>
+                    <option value="Creative Production">Creative Production</option>
+                    <option value="Full Brand System">Full Brand System</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="budget">Estimated Budget *</label>
+                  <select class="form-select" id="budget" name="budget" required>
+                    <option value="" disabled selected>Select a range</option>
+                    <option value="$1,000 – $2,500">$1,000 – $2,500</option>
+                    <option value="$2,500 – $5,000">$2,500 – $5,000</option>
+                    <option value="$5,000 – $10,000">$5,000 – $10,000</option>
+                    <option value="$10,000+">$10,000+</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="projectDetails">Tell Us About Your Project *</label>
+                <textarea class="form-textarea" id="projectDetails" name="message" placeholder="Share your goals, timeline, and what makes this project exciting…" required></textarea>
+              </div>
+
+              <div>
+                <button type="submit" class="btn-primary">Send Project Brief →</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" style="padding-top: 2.5rem;">
+      <div class="container">
+        <div class="footer-bottom" style="padding-top: 0;">
+          <span class="mono-label">© 2026 itch VISUALS — اتش فيجوالز. All rights reserved.</span>
+          <a href="#top" class="footer-top-btn">Back to Top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+    <script type="module" src="./assets/page-boot.js"></script>
+  </body>
+</html>

@@ -1,1385 +1,487 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>itch VISUALS — اتش فيجوالز</title>
-<link rel="icon" href="new-logo.png">
-<link rel="apple-touch-icon" href="new-logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #080808;
-    --surface: #0f0f0f;
-    --border: rgba(255,255,255,0.07);
-    --red: #FF3D00;
-    --yellow: #FFB800;
-    --white: #F5F5F5;
-    --muted: rgba(245,245,245,0.4);
-    --syne: 'Sora', sans-serif;
-    --mono: 'IBM Plex Mono', monospace;
-    --body: 'Instrument Sans', sans-serif;
-  }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>itch VISUALS — Independent Creative Studio</title>
+    <meta
+      name="description"
+      content="itch VISUALS (اتش فيجوالز) is an independent creative studio building brand identities, art direction, digital experiences, and visuals impossible to ignore."
+    />
+    <meta property="og:title" content="itch VISUALS — Independent Creative Studio" />
+    <meta
+      property="og:description"
+      content="We make brands impossible to ignore. Independent creative studio building identities, experiences, and visuals worth remembering."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://itchvisuals.me/" />
+    <meta
+      property="og:image"
+      content="https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/a031ba252516943.6a512cb457139.jpg"
+    />
+    <meta name="theme-color" content="#080808" />
+    <link rel="icon" href="./new-logo.png" />
 
-  *, *::before, *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
+    <!-- Fonts: Syne (Display), Space Grotesk (Editorial), Instrument Sans (Body), IBM Plex Mono (Index) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
 
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--white);
-    font-family: var(--body);
-    overflow-x: hidden;
-    cursor: none;
-  }
-
-  a, button, .service-row, .tcard, .process-step, .form-input, .form-select, .form-textarea {
-    transition: all 0.25s cubic-bezier(.25,.46,.45,.94);
-  }
-
-  #cursor {
-    position: fixed;
-    width: 8px; height: 8px;
-    background: var(--red);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-    transition: transform 0.1s, background 0.2s;
-    mix-blend-mode: normal;
-  }
-  #cursor-ring {
-    position: fixed;
-    width: 36px; height: 36px;
-    border: 1.5px solid rgba(255,61,0,0.6);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9998;
-    transform: translate(-50%, -50%);
-    transition: all 0.18s cubic-bezier(.25,.46,.45,.94);
-  }
-  body:has(a:hover) #cursor-ring,
-  body:has(button:hover) #cursor-ring {
-    width: 56px; height: 56px;
-    border-color: var(--yellow);
-    background: rgba(255,184,0,0.06);
-  }
-
-  ::-webkit-scrollbar { width: 3px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: var(--red); }
-
-  .ticker {
-    background: var(--red);
-    overflow: hidden;
-    white-space: nowrap;
-    padding: 10px 0;
-    position: relative;
-    z-index: 100;
-  }
-  .ticker-track {
-    display: inline-flex;
-    animation: ticker 28s linear infinite;
-  }
-  .ticker-item {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--bg);
-    padding: 0 2rem;
-    font-weight: 500;
-  }
-  .ticker-item::before {
-    content: '✦';
-    margin-right: 2rem;
-    opacity: 0.7;
-  }
-  @keyframes ticker {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-
-  nav {
-    position: sticky;
-    top: 0;
-    z-index: 200;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 4vw;
-    height: 104px;
-    background: rgba(8,8,8,0.92);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-  }
-  .nav-logo-image {
-    display: block;
-    width: auto;
-    height: 90px;
-    object-fit: contain;
-  }
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 2.5rem;
-    list-style: none;
-  }
-  .nav-links a {
-    position: relative;
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    text-decoration: none;
-  }
-  .nav-links a:hover { color: var(--white); }
-  .nav-links a::after,
-  .footer-cta::after,
-  .contact-link::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: -4px;
-    width: 0;
-    height: 1px;
-    background: var(--red);
-    transition: width 0.3s ease;
-  }
-  .nav-links a:hover::after,
-  .footer-cta:hover::after,
-  .contact-link:hover::after { width: 100%; }
-  .nav-cta {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--bg);
-    background: var(--red);
-    border: none;
-    padding: 10px 22px;
-    cursor: none;
-    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
-  }
-  .nav-cta:hover {
-    background: var(--yellow);
-    transform: translateY(-1px);
-    box-shadow: 0 10px 30px rgba(255, 61, 0, 0.25);
-  }
-
-  .hero {
-    min-height: 100vh;
-    padding: 8vw 4vw 6vw;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse 60% 50% at 70% 50%, rgba(255,61,0,0.07) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .hero-logo {
-    margin-bottom: 3rem;
-    display: flex;
-    justify-content: center;
-  }
-  .hero-logo img {
-    width: clamp(300px, 45vw, 750px);
-    height: auto;
-    display: block;
-  }
-  .hero-eyebrow {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--red);
-    margin-bottom: 2rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  .hero-eyebrow::before {
-    content: '';
-    display: block;
-    width: 32px;
-    height: 1px;
-    background: var(--red);
-  }
-  .hero-headline {
-    font-family: var(--syne);
-    font-weight: 800;
-    font-size: clamp(3.5rem, 9vw, 10rem);
-    line-height: 0.9;
-    letter-spacing: -0.05em;
-    margin-bottom: 2.5rem;
-  }
-  .hero-headline .solid { color: var(--white); }
-  .hero-headline .ghost {
-    -webkit-text-stroke: 1.5px rgba(245,245,245,0.25);
-    color: transparent;
-  }
-  .hero-headline .accent { color: var(--red); }
-  .hero-sub {
-    font-family: var(--body);
-    font-size: clamp(1rem, 1.6vw, 1.15rem);
-    color: rgba(245,245,245,0.72);
-    max-width: 520px;
-    line-height: 1.75;
-    margin-bottom: 3rem;
-  }
-  .hero-actions {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-bottom: 5rem;
-  }
-  .btn-primary {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--bg);
-    background: var(--red);
-    border: none;
-    padding: 16px 36px;
-    cursor: none;
-    text-decoration: none;
-    display: inline-block;
-    position: relative;
-    overflow: hidden;
-  }
-  .btn-primary::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--yellow);
-    transform: translateX(-101%);
-    transition: transform 0.3s cubic-bezier(.25,.46,.45,.94);
-  }
-  .btn-primary:hover::after { transform: translateX(0); }
-  .btn-primary:hover {
-    transform: translateY(-3px) scale(1.02);
-    box-shadow: 0 10px 30px rgba(255, 61, 0, 0.25);
-  }
-  .btn-primary span { position: relative; z-index: 1; }
-  .btn-ghost {
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--white);
-    background: transparent;
-    border: 1px solid rgba(255,255,255,0.2);
-    padding: 16px 36px;
-    cursor: none;
-    text-decoration: none;
-    display: inline-block;
-  }
-  .btn-ghost:hover {
-    transform: translateY(-2px);
-    border-color: var(--red);
-    color: var(--red);
-  }
-  .hero-stats {
-    display: flex;
-    gap: 4rem;
-    flex-wrap: wrap;
-  }
-  .stat-number {
-    font-family: var(--syne);
-    font-size: clamp(2rem, 3.5vw, 3rem);
-    font-weight: 800;
-    color: var(--white);
-    line-height: 1;
-    display: flex;
-    align-items: baseline;
-    gap: 2px;
-    letter-spacing: -0.04em;
-  }
-  .stat-number sup {
-    font-size: 0.5em;
-    color: var(--red);
-    font-weight: 700;
-  }
-  .stat-label {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-top: 6px;
-  }
-
-  .section-eyebrow {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--red);
-    margin-bottom: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-  .section-eyebrow::before {
-    content: '';
-    display: block;
-    width: 24px;
-    height: 1px;
-    background: var(--red);
-  }
-
-  .services {
-    padding: 8vw 4vw;
-    border-top: 1px solid var(--border);
-  }
-  .services-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 4rem;
-    gap: 2rem;
-    flex-wrap: wrap;
-  }
-  .services-title {
-    font-family: var(--syne);
-    font-weight: 800;
-    font-size: clamp(2rem, 4vw, 4rem);
-    line-height: 0.95;
-    letter-spacing: -0.04em;
-  }
-  .services-title .ghost {
-    -webkit-text-stroke: 1px rgba(245,245,245,0.2);
-    color: transparent;
-  }
-  .services-note {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 0.05em;
-    max-width: 220px;
-    line-height: 1.6;
-  }
-
-  .service-row {
-    display: grid;
-    grid-template-columns: 60px 1fr auto;
-    align-items: center;
-    gap: 2rem;
-    padding: 2rem 0;
-    border-bottom: 1px solid var(--border);
-    position: relative;
-    cursor: none;
-    overflow: hidden;
-  }
-  .service-row::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 3px;
-    background: var(--red);
-    transform: scaleY(0);
-    transform-origin: bottom;
-    transition: transform 0.35s cubic-bezier(.25,.46,.45,.94);
-  }
-  .service-row:hover::before { transform: scaleY(1); }
-  .service-row:hover {
-    transform: translateX(10px);
-    padding-left: 1.5rem;
-    background: rgba(255,61,0,0.05);
-  }
-
-  .service-num {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--red);
-    letter-spacing: 0.08em;
-  }
-  .service-name {
-    font-family: var(--syne);
-    font-size: clamp(1.1rem, 2vw, 1.6rem);
-    font-weight: 700;
-    margin-bottom: 0.4rem;
-    letter-spacing: -0.03em;
-  }
-  .service-row:hover .service-name { color: var(--red); }
-  .service-desc {
-    font-family: var(--body);
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.55;
-    max-width: 440px;
-  }
-  .service-arrow {
-    font-size: 1.5rem;
-    color: var(--muted);
-    transform: rotate(-45deg);
-  }
-  .service-row:hover .service-arrow {
-    color: var(--red);
-    transform: rotate(0deg);
-  }
-
-  .process {
-    padding: 8vw 4vw;
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-  }
-  .process-header { margin-bottom: 4rem; }
-  .process-title {
-    font-family: var(--syne);
-    font-weight: 800;
-    font-size: clamp(2rem, 4vw, 4rem);
-    line-height: 0.95;
-    letter-spacing: -0.04em;
-  }
-  .process-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background: var(--border);
-  }
-  .process-step {
-    background: var(--surface);
-    padding: 2.5rem 2rem;
-    position: relative;
-    overflow: hidden;
-    cursor: none;
-  }
-  .process-step::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: var(--red);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.4s cubic-bezier(.25,.46,.45,.94);
-  }
-  .process-step:hover::before { transform: scaleX(1); }
-  .process-step:hover { background: rgba(255,61,0,0.04); }
-
-  .step-ghost-num {
-    position: absolute;
-    bottom: -0.2em;
-    right: -0.05em;
-    font-family: var(--syne);
-    font-weight: 800;
-    font-size: 9rem;
-    -webkit-text-stroke: 1px rgba(255,255,255,0.05);
-    color: transparent;
-    line-height: 1;
-    pointer-events: none;
-    user-select: none;
-  }
-  .step-badge {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--red);
-    margin-bottom: 1.5rem;
-  }
-  .step-title {
-    font-family: var(--syne);
-    font-size: 1.3rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-  }
-  .step-desc {
-    font-family: var(--body);
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.65;
-    position: relative;
-    z-index: 1;
-  }
-
-  .testimonials {
-    padding: 8vw 4vw;
-    border-top: 1px solid var(--border);
-  }
-  .testimonials-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 4rem;
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
-  .testimonials-title {
-    font-family: var(--syne);
-    font-weight: 800;
-    font-size: clamp(2rem, 4vw, 4rem);
-    line-height: 0.95;
-    letter-spacing: -0.04em;
-  }
-  .testimonials-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-  }
-  .tcard {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 2.5rem;
-    cursor: none;
-    position: relative;
-    overflow: hidden;
-  }
-  .tcard::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--red), var(--yellow));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.4s cubic-bezier(.25,.46,.45,.94);
-  }
-  .tcard:hover {
-    transform: translateY(-8px) scale(1.01);
-    box-shadow: 0 24px 60px rgba(0,0,0,0.6);
-  }
-  .tcard:hover::after { transform: scaleX(1); }
-
-  .tcard-quote {
-    font-family: var(--syne);
-    font-size: 2.5rem;
-    color: var(--red);
-    line-height: 1;
-    margin-bottom: 1.5rem;
-    opacity: 0.6;
-  }
-  .tcard-text {
-    font-family: var(--body);
-    font-size: 14px;
-    line-height: 1.75;
-    color: rgba(245,245,245,0.75);
-    margin-bottom: 2rem;
-  }
-  .tcard-author {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .tcard-avatar {
-    width: 42px; height: 42px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--red), var(--yellow));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--syne);
-    font-weight: 700;
-    font-size: 14px;
-    color: var(--bg);
-    flex-shrink: 0;
-  }
-  .tcard-name {
-    font-family: var(--syne);
-    font-size: 13px;
-    font-weight: 700;
-  }
-  .tcard-role {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--muted);
-    letter-spacing: 0.08em;
-  }
-  .tcard-stars {
-    display: flex;
-    gap: 3px;
-    margin-bottom: 1.5rem;
-  }
-  .tcard-stars span {
-    color: var(--yellow);
-    font-size: 12px;
-  }
-
-  .lead-form-section {
-    padding: 8vw 4vw;
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-  }
-  .lead-form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6rem;
-    align-items: start;
-  }
-  .lead-form-headline {
-    font-family: var(--syne);
-    font-weight: 800;
-    font-size: clamp(2rem, 3.5vw, 3.5rem);
-    line-height: 1;
-    margin-bottom: 1.5rem;
-    letter-spacing: -0.04em;
-  }
-  .lead-form-headline .ghost {
-    -webkit-text-stroke: 1px rgba(245,245,245,0.2);
-    color: transparent;
-  }
-  .lead-form-sub {
-    font-family: var(--body);
-    font-size: 14px;
-    color: var(--muted);
-    line-height: 1.75;
-    margin-bottom: 2.5rem;
-    max-width: 500px;
-  }
-  .trust-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin-bottom: 2rem;
-  }
-  .trust-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    font-family: var(--body);
-    font-size: 13px;
-    color: rgba(245,245,245,0.7);
-    line-height: 1.5;
-  }
-  .trust-list li::before {
-    content: '→';
-    color: var(--red);
-    font-family: var(--mono);
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
-
-  .contact-list {
-    display: grid;
-    gap: 1rem;
-    margin-top: 1.2rem;
-  }
-  .contact-link {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    width: fit-content;
-    text-decoration: none;
-    color: var(--white);
-    font-family: var(--syne);
-    font-size: 1rem;
-    letter-spacing: -0.02em;
-  }
-  .contact-link:hover {
-    color: var(--yellow);
-    transform: translateX(4px);
-  }
-  .contact-icon {
-    width: 18px;
-    height: 18px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--red);
-    flex-shrink: 0;
-  }
-  .contact-icon svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-  }
-  .form-group { margin-bottom: 1.25rem; }
-  .form-label {
-    display: block;
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 8px;
-  }
-  .form-input,
-  .form-select,
-  .form-textarea {
-    width: 100%;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.1);
-    color: var(--white);
-    font-family: var(--body);
-    font-size: 14px;
-    padding: 14px 16px;
-    outline: none;
-    -webkit-appearance: none;
-    appearance: none;
-    border-radius: 0;
-    cursor: none;
-  }
-  .form-input:focus,
-  .form-select:focus,
-  .form-textarea:focus {
-    border-color: var(--red);
-    background: rgba(255,61,0,0.04);
-  }
-  .form-input::placeholder,
-  .form-textarea::placeholder {
-    color: rgba(245,245,245,0.2);
-  }
-  .form-select {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23FF3D00' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 16px center;
-    padding-right: 40px;
-    cursor: none;
-  }
-  .form-select option {
-    background: #111;
-    color: var(--white);
-  }
-  .form-textarea {
-    resize: vertical;
-    min-height: 120px;
-  }
-  .btn-submit {
-    width: 100%;
-    font-family: var(--mono);
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--bg);
-    background: var(--red);
-    border: none;
-    padding: 18px;
-    cursor: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 0.5rem;
-    position: relative;
-    overflow: hidden;
-  }
-  .btn-submit::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--yellow);
-    transform: translateX(-101%);
-    transition: transform 0.3s cubic-bezier(.25,.46,.45,.94);
-  }
-  .btn-submit:hover::after { transform: translateX(0); }
-  .btn-submit span { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; }
-  .btn-submit:hover {
-    transform: translateY(-3px) scale(1.02);
-    box-shadow: 0 10px 30px rgba(255, 61, 0, 0.25);
-  }
-
-  .success-popup {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1.5rem;
-    background: rgba(8,8,8,0.72);
-    backdrop-filter: blur(10px);
-    z-index: 99999;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-  }
-  .success-popup.show {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-  }
-  .success-popup,
-  .success-popup * {
-    cursor: auto !important;
-  }
-  .success-popup-card {
-    width: min(100%, 460px);
-    background: #101010;
-    border: 1px solid rgba(255,255,255,0.08);
-    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
-    padding: 2rem;
-    position: relative;
-  }
-  .success-popup-badge {
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    background: rgba(255,61,0,0.12);
-    border: 1px solid rgba(255,61,0,0.28);
-    color: var(--red);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--syne);
-    font-size: 1.1rem;
-    font-weight: 800;
-    margin-bottom: 1.25rem;
-  }
-  .success-popup-title {
-    font-family: var(--syne);
-    font-size: 1.8rem;
-    line-height: 1;
-    letter-spacing: -0.04em;
-    margin-bottom: 0.8rem;
-  }
-  .success-popup-text {
-    color: rgba(245,245,245,0.7);
-    line-height: 1.7;
-    margin-bottom: 1.5rem;
-  }
-  .success-popup-close {
-    border: 1px solid rgba(255,255,255,0.12);
-    background: transparent;
-    color: var(--white);
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 14px 18px;
-    cursor: auto !important;
-  }
-  .success-popup-close:hover {
-    border-color: var(--red);
-    color: var(--red);
-  }
-
-  footer {
-    padding: 3rem 4vw;
-    border-top: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-  }
-  .footer-logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-  }
-  .footer-logo-image {
-    display: block;
-    width: auto;
-    height: 90px;
-    object-fit: contain;
-  }
-  .footer-copy {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--muted);
-    letter-spacing: 0.08em;
-  }
-  .footer-cta {
-    position: relative;
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--red);
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: gap 0.2s;
-  }
-  .footer-cta:hover { gap: 14px; }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.7s cubic-bezier(.25,.46,.45,.94), transform 0.7s cubic-bezier(.25,.46,.45,.94);
-  }
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .reveal-delay-1 { transition-delay: 0.1s; }
-  .reveal-delay-2 { transition-delay: 0.2s; }
-  .reveal-delay-3 { transition-delay: 0.3s; }
-  .reveal-delay-4 { transition-delay: 0.4s; }
-
-  @media (max-width: 900px) {
-    body { cursor: auto; }
-    #cursor, #cursor-ring { display: none; }
-    .process-grid { grid-template-columns: 1fr 1fr; }
-    .testimonials-grid { grid-template-columns: 1fr; }
-    .lead-form-grid { grid-template-columns: 1fr; gap: 3rem; }
-    .nav-links { display: none; }
-    nav { height: 90px; }
-    .nav-logo-image { height: 64px; }
-    .hero-logo img { width: clamp(260px, 70vw, 520px); }
-    .footer-logo-image { height: 68px; }
-  }
-  @media (max-width: 600px) {
-    .process-grid { grid-template-columns: 1fr; }
-    .form-row { grid-template-columns: 1fr; }
-    .hero-stats { gap: 2rem; }
-    .services-header { flex-direction: column; align-items: flex-start; }
-    footer { flex-direction: column; align-items: flex-start; gap: 1rem; }
-    .success-popup-card { padding: 1.5rem; }
-  }
-
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 9000;
-    opacity: 0.4;
-  }
-</style>
-</head>
-<body>
-
-<div id="cursor"></div>
-<div id="cursor-ring"></div>
-
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track" id="tickerTrack">
-    <span class="ticker-item">Brand Identity</span>
-    <span class="ticker-item">Visual Strategy</span>
-    <span class="ticker-item">Campaign Design</span>
-    <span class="ticker-item">Motion Graphics</span>
-    <span class="ticker-item">Social Content</span>
-    <span class="ticker-item">Web Design</span>
-    <span class="ticker-item">Brand Identity</span>
-    <span class="ticker-item">Visual Strategy</span>
-    <span class="ticker-item">Campaign Design</span>
-    <span class="ticker-item">Motion Graphics</span>
-    <span class="ticker-item">Social Content</span>
-    <span class="ticker-item">Web Design</span>
-    <span class="ticker-item">Brand Identity</span>
-    <span class="ticker-item">Visual Strategy</span>
-    <span class="ticker-item">Campaign Design</span>
-    <span class="ticker-item">Motion Graphics</span>
-    <span class="ticker-item">Social Content</span>
-    <span class="ticker-item">Web Design</span>
-  </div>
-</div>
-
-<nav>
-  <a href="#" class="nav-logo">
-    <img src="new-logo.png" alt="itch visuals logo" class="nav-logo-image">
-  </a>
-  <ul class="nav-links">
-    <li><a href="#services">Services</a></li>
-    <li><a href="#process">Process</a></li>
-    <li><a href="#work">Work</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Let’s Build Something</button>
-</nav>
-
-<section class="hero">
-  <div class="hero-logo reveal">
-    <img src="new-logo.png" alt="itch visuals logo">
-  </div>
-  <div class="hero-eyebrow reveal reveal-delay-1">Performance Brand Design Studio — اتش فيجوالز</div>
-  <h1 class="hero-headline reveal reveal-delay-1">
-    <div class="solid">WE DESIGN</div>
-    <div class="ghost">BRANDS PEOPLE</div>
-    <div class="accent">CAN’T IGNORE.</div>
-  </h1>
-  <p class="hero-sub reveal reveal-delay-2">
-    We don’t just make things look good. We build brand systems that attract, convert, and scale.
-  </p>
-  <div class="hero-actions reveal reveal-delay-3">
-    <a href="#contact" class="btn-primary"><span>Start Your Brand →</span></a>
-    <a href="#services" class="btn-ghost">See Our Work</a>
-  </div>
-  <div class="hero-stats reveal reveal-delay-4">
-    <div class="stat-item">
-      <div class="stat-number">140<sup>+</sup></div>
-      <div class="stat-label">Brands Built</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number">6<sup>yr</sup></div>
-      <div class="stat-label">In the Game</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number">3x</div>
-      <div class="stat-label">Avg. ROI Lift</div>
-    </div>
-  </div>
-</section>
-
-<section class="services" id="services">
-  <div class="services-header">
-    <div>
-      <div class="section-eyebrow reveal">What We Do</div>
-      <h2 class="services-title reveal reveal-delay-1">
-        <span class="solid">WHAT WE</span><br>
-        <span class="ghost">ACTUALLY DO.</span>
-      </h2>
-    </div>
-    <p class="services-note reveal reveal-delay-2">Everything your brand needs to stand out and sell.</p>
-  </div>
-
-  <div class="service-row reveal">
-    <span class="service-num">01</span>
-    <div class="service-info">
-      <div class="service-name">Brand Identity</div>
-      <div class="service-desc">We build brand identities that don’t just look premium — they position you as the obvious choice.</div>
-    </div>
-    <span class="service-arrow">↗</span>
-  </div>
-  <div class="service-row reveal reveal-delay-1">
-    <span class="service-num">02</span>
-    <div class="service-info">
-      <div class="service-name">Performance Marketing Assets</div>
-      <div class="service-desc">Creatives designed to stop the scroll and drive real results — not just impressions.</div>
-    </div>
-    <span class="service-arrow">↗</span>
-  </div>
-  <div class="service-row reveal reveal-delay-2">
-    <span class="service-num">03</span>
-    <div class="service-info">
-      <div class="service-name">Social Media Design</div>
-      <div class="service-desc">A content system that makes your brand impossible to ignore.</div>
-    </div>
-    <span class="service-arrow">↗</span>
-  </div>
-  <div class="service-row reveal reveal-delay-3">
-    <span class="service-num">04</span>
-    <div class="service-info">
-      <div class="service-name">Motion & Video Graphics</div>
-      <div class="service-desc">Cinematic intros, animated content, and motion assets built to add presence, rhythm, and memorability.</div>
-    </div>
-    <span class="service-arrow">↗</span>
-  </div>
-  <div class="service-row reveal reveal-delay-4">
-    <span class="service-num">05</span>
-    <div class="service-info">
-      <div class="service-name">Web Design & Landing Pages</div>
-      <div class="service-desc">High-converting digital experiences designed to sharpen perception and move serious clients to act.</div>
-    </div>
-    <span class="service-arrow">↗</span>
-  </div>
-  <div class="service-row reveal">
-    <span class="service-num">06</span>
-    <div class="service-info">
-      <div class="service-name">Visual Strategy & Consulting</div>
-      <div class="service-desc">Strategic direction for brands that need sharper positioning, stronger visuals, and clearer market impact.</div>
-    </div>
-    <span class="service-arrow">↗</span>
-  </div>
-</section>
-
-<section class="process" id="process">
-  <div class="process-header">
-    <div class="section-eyebrow reveal">How It Works</div>
-    <h2 class="process-title reveal reveal-delay-1">THE PROCESS</h2>
-  </div>
-  <div class="process-grid">
-    <div class="process-step reveal">
-      <div class="step-ghost-num">01</div>
-      <div class="step-badge">Step 01 — Discovery</div>
-      <div class="step-title">Brand Immersion & Strategy</div>
-      <p class="step-desc">We deep-dive into your brand, audience, competitors, and goals. No guesswork — every decision is data-informed.</p>
-    </div>
-    <div class="process-step reveal reveal-delay-1">
-      <div class="step-ghost-num">02</div>
-      <div class="step-badge">Step 02 — Concept</div>
-      <div class="step-title">Creative Direction & Concepts</div>
-      <p class="step-desc">We develop bold creative directions rooted in strategy, ready for refinement and execution.</p>
-    </div>
-    <div class="process-step reveal reveal-delay-2">
-      <div class="step-ghost-num">03</div>
-      <div class="step-badge">Step 03 — Execution</div>
-      <div class="step-title">Design & Production</div>
-      <p class="step-desc">Full design execution across all brand touchpoints — with pixel-perfect precision and cinematic detail.</p>
-    </div>
-    <div class="process-step reveal reveal-delay-3">
-      <div class="step-ghost-num">04</div>
-      <div class="step-badge">Step 04 — Delivery</div>
-      <div class="step-title">Launch & Handoff</div>
-      <p class="step-desc">Organized file delivery, brand guidelines, and ongoing support. Your brand, fully armed and ready to dominate.</p>
-    </div>
-  </div>
-</section>
-
-<section class="testimonials" id="work">
-  <div class="testimonials-header">
-    <div>
-      <div class="section-eyebrow reveal">Client Words</div>
-      <h2 class="testimonials-title reveal reveal-delay-1">WHAT OUR CLIENTS<br>EXPERIENCE.</h2>
-    </div>
-  </div>
-  <div class="testimonials-grid">
-    <div class="tcard reveal">
-      <div class="tcard-quote">"</div>
-      <div class="tcard-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
-      <p class="tcard-text">itch VISUALS completely transformed how our brand shows up online. Our ad CTR doubled within 3 weeks of launching the new creative system. Worth every dirham.</p>
-      <div class="tcard-author">
-        <div class="tcard-avatar">RK</div>
-        <div>
-          <div class="tcard-name">Rayan Khalil</div>
-          <div class="tcard-role">Founder — Khalil Co.</div>
+    <link rel="stylesheet" href="./assets/design-system.css" />
+  </head>
+  <body id="top">
+    <!-- Refined Page-Loading Sequence -->
+    <div class="intro-curtain" id="introCurtain" aria-hidden="true">
+      <div class="intro-curtain-inner">
+        <div class="intro-logo-crop">
+          <img src="./new-logo.png" alt="" />
         </div>
+        <div class="intro-bar"></div>
       </div>
     </div>
-    <div class="tcard reveal reveal-delay-1">
-      <div class="tcard-quote">"</div>
-      <div class="tcard-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
-      <p class="tcard-text">The team gets performance marketing. They don't just make things pretty — they make things convert. Best design investment we've made in 6 years.</p>
-      <div class="tcard-author">
-        <div class="tcard-avatar">SM</div>
-        <div>
-          <div class="tcard-name">Sara Mahmoud</div>
-          <div class="tcard-role">CMO — Nour Retail</div>
-        </div>
-      </div>
-    </div>
-    <div class="tcard reveal reveal-delay-2">
-      <div class="tcard-quote">"</div>
-      <div class="tcard-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
-      <p class="tcard-text">From our brand identity to full social kit — everything is cohesive, premium, and tells our story. We get compliments on our branding every single day.</p>
-      <div class="tcard-author">
-        <div class="tcard-avatar">AJ</div>
-        <div>
-          <div class="tcard-name">Adam Jarrar</div>
-          <div class="tcard-role">CEO — Vertex Labs</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="lead-form-section" id="contact">
-  <div class="lead-form-grid">
-    <div class="lead-form-left">
-      <div class="section-eyebrow reveal">Get in Touch</div>
-      <h2 class="lead-form-headline reveal reveal-delay-1">
-        LET’S TURN YOUR BRAND<br>
-        <span class="ghost">INTO SOMETHING</span><br>
-        ICONIC.
-      </h2>
-      <p class="lead-form-sub reveal reveal-delay-2">Tell us where you are — we’ll map how to get you where you want to be.</p>
-      <ul class="trust-list reveal reveal-delay-3">
-        <li>Response within 24 hours, every time</li>
-        <li>No retainer lock-in — project-based pricing</li>
-        <li>Bilingual team: English & Arabic support</li>
-        <li>140+ brands built across 12 industries</li>
-        <li>Fixed pricing, no surprise invoices</li>
-      </ul>
-      <div class="contact-list reveal reveal-delay-4">
-        <a class="contact-link" href="mailto:Itchvisuals@gmail.com">
-          <span class="contact-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6.75C3 5.7835 3.7835 5 4.75 5H19.25C20.2165 5 21 5.7835 21 6.75V17.25C21 18.2165 20.2165 19 19.25 19H4.75C3.7835 19 3 18.2165 3 17.25V6.75Z" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 7L11.0378 11.9033C11.6301 12.3475 12.3699 12.3475 12.9622 11.9033L19.5 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          <span>Itchvisuals@gmail.com</span>
+    <!-- A. Navigation -->
+    <header class="site-header" id="siteHeader">
+      <div class="container nav-inner">
+        <a href="#top" class="brand-logo-link" aria-label="itch VISUALS Home">
+          <img
+            src="./new-logo.png"
+            alt="itch VISUALS — اتش فيجوالز"
+            class="brand-logo-img"
+          />
         </a>
-        <a class="contact-link" href="https://instagram.com/itchvisuals" target="_blank" rel="noopener noreferrer">
-          <span class="contact-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="16" height="16" rx="4.2" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg>
+
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="./work.html" class="nav-link">Work</a></li>
+            <li><a href="./studio.html" class="nav-link">Studio</a></li>
+            <li><a href="./services.html" class="nav-link">Services</a></li>
+            <li><a href="./contact.html" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-cta-group">
+          <span class="availability-pill">
+            <span class="availability-dot" aria-hidden="true"></span>
+            Available for Q2/Q3
           </span>
-          <span>@itchvisuals</span>
-        </a>
-      </div>
-    </div>
-    <div class="lead-form-right reveal reveal-delay-2">
-      <form id="contactForm" action="https://formsubmit.co/Itchvisuals@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="New project brief — itch VISUALS">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="https://itchvisuals.me/?submitted=1#contact">
-        <input type="text" name="_honey" style="display:none">
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label" for="fname">Full Name</label>
-            <input class="form-input" id="fname" name="Full Name" type="text" placeholder="Your name" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="femail">Email</label>
-            <input class="form-input" id="femail" name="Email" type="email" placeholder="you@company.com" required>
-          </div>
+          <a href="./contact.html" class="nav-inquire-btn">Start a Project ↗</a>
         </div>
-        <div class="form-group">
-          <label class="form-label" for="fcompany">Company / Brand</label>
-          <input class="form-input" id="fcompany" name="Company / Brand" type="text" placeholder="Your company name">
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="fservice">Service Needed</label>
-          <select class="form-select" id="fservice" name="Service Needed" required>
-            <option value="" disabled selected>Select a service</option>
-            <option>Brand Identity</option>
-            <option>Performance Marketing Assets</option>
-            <option>Social Media Design</option>
-            <option>Motion & Video Graphics</option>
-            <option>Web Design & Landing Pages</option>
-            <option>Visual Strategy & Consulting</option>
-            <option>Full Brand Package</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="fbudget">Project Budget</label>
-          <select class="form-select" id="fbudget" name="Project Budget" required>
-            <option value="" disabled selected>Select a budget range</option>
-            <option>$500 – $1,000</option>
-            <option>$1,000 – $2,500</option>
-            <option>$2,500 – $5,000</option>
-            <option>$5,000 – $10,000</option>
-            <option>$10,000+</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="fmessage">Tell Us About Your Project</label>
-          <textarea class="form-textarea" id="fmessage" name="Project Details" placeholder="Describe your project, goals, timeline…" required></textarea>
-        </div>
-        <button type="submit" class="btn-submit">
-          <span id="submitText">
-            <span>Submit & Let’s Talk</span>
-            <span>→</span>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Toggle navigation menu"
+        >
+          <span>Menu</span>
+          <span class="menu-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
           </span>
         </button>
-      </form>
+      </div>
+    </header>
+
+    <!-- Custom Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <nav aria-label="Mobile Navigation">
+        <ul class="mobile-nav-list">
+          <li class="mobile-nav-item">
+            <a href="./work.html" class="mobile-nav-link">
+              <span>Work</span>
+              <span class="mobile-nav-index">01</span>
+            </a>
+          </li>
+          <li class="mobile-nav-item">
+            <a href="./studio.html" class="mobile-nav-link">
+              <span>Studio</span>
+              <span class="mobile-nav-index">02</span>
+            </a>
+          </li>
+          <li class="mobile-nav-item">
+            <a href="./services.html" class="mobile-nav-link">
+              <span>Services</span>
+              <span class="mobile-nav-index">03</span>
+            </a>
+          </li>
+          <li class="mobile-nav-item">
+            <a href="./contact.html" class="mobile-nav-link">
+              <span>Contact</span>
+              <span class="mobile-nav-index">04</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <span class="mono-label">Direct Inquiry</span>
+        <a href="mailto:Itchvisuals@gmail.com" class="mobile-drawer-email"
+          >Itchvisuals@gmail.com</a
+        >
+        <div class="mobile-drawer-socials">
+          <a
+            href="https://www.behance.net/wittyvillain"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Behance ↗</a
+          >
+          <a
+            href="https://instagram.com/itchvisuals"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Instagram ↗</a
+          >
+        </div>
+      </div>
     </div>
-  </div>
-</section>
 
-<div class="success-popup" id="successPopup" aria-hidden="true">
-  <div class="success-popup-card">
-    <div class="success-popup-badge">✓</div>
-    <div class="success-popup-title">Message received.</div>
-    <div class="success-popup-text">Your brief is in. We’ll review it and get back to you soon.</div>
-    <button class="success-popup-close" id="successPopupClose" type="button">Close</button>
-  </div>
-</div>
+    <main>
+      <!-- B. Hero Experience -->
+      <section class="hero" aria-label="Introduction">
+        <div class="container">
+          <div class="hero-top-meta">
+            <div class="hero-bilingual-tag">
+              <span>Independent Creative Studio</span>
+              <span aria-hidden="true">/</span>
+              <span class="arabic" lang="ar">اتش فيجوالز</span>
+            </div>
+            <span class="mono-label">Egypt · GCC · Worldwide</span>
+          </div>
 
-<footer>
-  <a href="#" class="footer-logo">
-    <img src="new-logo.png" alt="itch visuals logo" class="footer-logo-image">
-  </a>
-  <span class="footer-copy">© 2025 itch VISUALS — اتش فيجوالز. All rights reserved.</span>
-  <a href="#contact" class="footer-cta">Start Your Brand <span>→</span></a>
-</footer>
+          <div class="hero-grid">
+            <div class="hero-headline-wrap">
+              <h1 class="hero-headline">
+                <span class="line"><span class="line-inner">We Make</span></span>
+                <span class="line"><span class="line-inner">Brands</span></span>
+                <span class="line"
+                  ><span class="line-inner">Impossible</span></span
+                >
+                <span class="line"
+                  ><span class="line-inner"
+                    >To Ignore<span class="accent-dot">.</span></span
+                  ></span
+                >
+              </h1>
 
-<script>
-  const cursor = document.getElementById('cursor');
-  const ring = document.getElementById('cursor-ring');
-  const successPopup = document.getElementById('successPopup');
-  const successPopupClose = document.getElementById('successPopupClose');
-  const contactForm = document.getElementById('contactForm');
-  const submitText = document.getElementById('submitText');
-  let mx = 0, my = 0, rx = 0, ry = 0;
+              <div class="hero-sub-row">
+                <p class="hero-subcopy">
+                  Independent creative studio building identities, experiences,
+                  and visuals worth remembering.
+                </p>
+                <div class="hero-actions">
+                  <a href="#work" class="btn-primary">Selected Work ↓</a>
+                  <a
+                    href="https://www.behance.net/wittyvillain"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-ghost"
+                    >Behance ↗</a
+                  >
+                </div>
+              </div>
+            </div>
 
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    cursor.style.left = mx + 'px';
-    cursor.style.top = my + 'px';
-  });
+            <!-- Interactive Montage of Authentic Behance Work -->
+            <div class="hero-montage" aria-label="Featured portfolio reel">
+              <div
+                class="hero-stage"
+                id="heroStage"
+                role="button"
+                tabindex="0"
+                aria-label="Inspect featured project"
+              >
+                <div class="hero-stage-overlay">
+                  <div>
+                    <div class="hero-stage-title" id="heroStageTitle">KNOT</div>
+                    <div class="hero-stage-cat" id="heroStageCat">
+                      01 / Brand Identity & Hospitality
+                    </div>
+                  </div>
+                  <span class="hero-stage-open">Inspect ↗</span>
+                </div>
+              </div>
+              <div class="hero-montage-thumbs" id="heroThumbs"></div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-  function animateRing() {
-    rx += (mx - rx) * 0.12;
-    ry += (my - ry) * 0.12;
-    ring.style.left = rx + 'px';
-    ring.style.top = ry + 'px';
-    requestAnimationFrame(animateRing);
-  }
-  animateRing();
+      <!-- C. Selected Work -->
+      <section class="section-work" id="work" aria-labelledby="workHeading">
+        <div class="container">
+          <div class="section-header-split">
+            <div class="reveal-up">
+              <span class="section-index">01 / Selected Work</span>
+              <h2 class="section-title" id="workHeading">
+                Proof In<br />The Work.
+              </h2>
+            </div>
+            <p class="section-lead reveal-up">
+              Every project below is sourced directly from our published Behance
+              archive—built from the ground up with custom typography, tactile
+              materiality, and unmistakable visual worlds.
+            </p>
+          </div>
 
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        observer.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  reveals.forEach(el => observer.observe(el));
+          <div class="work-editorial" id="workEditorial"></div>
 
-  function setPopupCursorState(isOpen) {
-    if (window.matchMedia('(max-width: 900px)').matches) return;
-    document.body.style.cursor = isOpen ? 'auto' : 'none';
-    cursor.style.display = isOpen ? 'none' : 'block';
-    ring.style.display = isOpen ? 'none' : 'block';
-  }
+          <div class="work-archive-bar reveal-up">
+            <span class="mono-label"
+              >06 Published Case Studies · Updated 2026</span
+            >
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+              <a href="./work.html" class="btn-primary">All Case Studies →</a>
+              <a
+                href="https://www.behance.net/wittyvillain"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-ghost"
+                >Behance Archive ↗</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
 
-  function openSuccessPopup() {
-    successPopup.classList.add('show');
-    successPopup.setAttribute('aria-hidden', 'false');
-    setPopupCursorState(true);
-  }
+      <!-- D. Studio Introduction -->
+      <section class="section-studio" id="studio" aria-labelledby="studioHeading">
+        <div class="container">
+          <div class="studio-grid">
+            <div class="reveal-up">
+              <span class="section-index">02 / Studio</span>
+              <h2 class="sr-only" id="studioHeading">About itch VISUALS</h2>
+            </div>
 
-  function closeSuccessPopup() {
-    successPopup.classList.remove('show');
-    successPopup.setAttribute('aria-hidden', 'true');
-    setPopupCursorState(false);
-  }
+            <div>
+              <p class="studio-statement reveal-up">
+                itch VISUALS is an independent creative studio shaping
+                <em>distinctive brands</em> for founders who refuse to blend in.
+              </p>
 
-  successPopupClose.addEventListener('click', closeSuccessPopup);
-  successPopup.addEventListener('click', () => {
-    closeSuccessPopup();
-  });
-  document.querySelector('.success-popup-card').addEventListener('click', (e) => {
-    e.stopPropagation();
-  });
+              <div class="studio-columns">
+                <div class="reveal-up">
+                  <h3 class="studio-col-title">Creative Thinking</h3>
+                  <p class="studio-col-copy">
+                    We strip away category clichés until only the sharp truth
+                    remains. Every identity starts with a clear cultural point
+                    of view—never a trend board or a recycled template.
+                  </p>
+                </div>
+                <div class="reveal-up">
+                  <h3 class="studio-col-title">Distinctive Execution</h3>
+                  <p class="studio-col-copy">
+                    From custom wordmarks and tactile packaging to digital
+                    flagships and campaign direction, we build cohesive visual
+                    worlds in English and Arabic that earn attention on sight.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-  if (contactForm) {
-    contactForm.addEventListener('submit', () => {
-      submitText.innerHTML = '<span>Sending...</span>';
-    });
-  }
+      <!-- E. Capabilities -->
+      <section
+        class="section-capabilities"
+        id="services"
+        aria-labelledby="servicesHeading"
+      >
+        <div class="container">
+          <div class="section-header-split">
+            <div class="reveal-up">
+              <span class="section-index">03 / Capabilities</span>
+              <h2 class="section-title" id="servicesHeading">
+                What We<br />Build.
+              </h2>
+            </div>
+            <p class="section-lead reveal-up">
+              Focused disciplines designed to work together—turning raw ideas
+              into complete, unforgettable brand systems.
+            </p>
+          </div>
 
-  const params = new URLSearchParams(window.location.search);
-  if (params.get('submitted') === '1') {
-    openSuccessPopup();
-    submitText.innerHTML = '<span>Submitted</span><span>✓</span>';
-    window.history.replaceState({}, document.title, '/#contact');
-  }
+          <div class="capabilities-layout">
+            <ul class="cap-list" id="capabilitiesList"></ul>
 
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && successPopup.classList.contains('show')) {
-      closeSuccessPopup();
-    }
-  });
+            <aside class="cap-preview-sticky" aria-label="Capability visual preview">
+              <div class="cap-preview-frame" id="capPreviewFrame"></div>
+              <div class="cap-preview-caption">
+                <span id="capPreviewLabel">KNOT — Ceremonial Matcha</span>
+                <span id="capPreviewIndex">01 / 06</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
 
-  window.addEventListener('load', () => {
-    document.querySelectorAll('.hero .reveal').forEach((el, i) => {
-      setTimeout(() => el.classList.add('visible'), 200 + i * 150);
-    });
-  });
-</script>
-</body>
+      <!-- F. Studio Philosophy (High-Contrast Rhythm Break) -->
+      <section class="section-philosophy" aria-labelledby="philosophyHeading">
+        <div class="container">
+          <span class="section-index reveal-up">04 / Philosophy</span>
+          <h2 class="philosophy-statement reveal-up" id="philosophyHeading">
+            Safe work disappears.<br />
+            <span class="highlight">Restraint with bite</span><br />
+            stays remembered.
+          </h2>
+
+          <div class="philosophy-pillars">
+            <div class="reveal-up">
+              <div class="pillar-num">01 / TASTE</div>
+              <h3 class="pillar-title">Discipline over decoration</h3>
+              <p class="pillar-copy">
+                Nothing sits on a page without earning its space. When every
+                crop, typeface, and pause is intentional, the work speaks at
+                full volume.
+              </p>
+            </div>
+            <div class="reveal-up">
+              <div class="pillar-num">02 / CRAFT</div>
+              <h3 class="pillar-title">Built to feel physical</h3>
+              <p class="pillar-copy">
+                Whether on glass, paper, denim, or a screen, we obsess over
+                texture, contrast, and proportion so a brand feels real before
+                anyone touches it.
+              </p>
+            </div>
+            <div class="reveal-up">
+              <div class="pillar-num">03 / CLARITY</div>
+              <h3 class="pillar-title">Independent, never corporate</h3>
+              <p class="pillar-copy">
+                You work directly with the people designing your brand. Fast
+                decisions, honest critique, and zero layers of agency theater.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- G. Contact & Designed Footer -->
+    <footer class="site-footer" id="contact">
+      <div class="container">
+        <span class="section-index reveal-up">05 / Contact</span>
+        <h2 class="contact-headline reveal-up">
+          Got Something Good?<br />
+          Let's Make It <span class="accent">Unignoreable.</span>
+        </h2>
+
+        <div class="contact-cta-row reveal-up">
+          <a href="mailto:Itchvisuals@gmail.com" class="contact-email-link"
+            >Itchvisuals@gmail.com</a
+          >
+          <div class="contact-cta-actions">
+            <button type="button" class="btn-ghost" id="copyEmailBtn">
+              Copy Email
+            </button>
+            <a href="mailto:Itchvisuals@gmail.com" class="btn-primary"
+              >Send a Brief ↗</a
+            >
+            <span class="copy-feedback" id="copyFeedback" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="footer-grid">
+          <div>
+            <a href="#top" class="brand-logo-link" aria-label="itch VISUALS">
+              <img
+                src="./new-logo.png"
+                alt="itch VISUALS — اتش فيجوالز"
+                class="brand-logo-img"
+              />
+            </a>
+            <p class="footer-info-text" style="margin-top: 1rem; max-width: 28ch;">
+              Independent creative studio crafting bold brand identities, art
+              direction, and digital experiences.
+            </p>
+          </div>
+
+          <div>
+            <div class="footer-col-label">Navigation</div>
+            <ul class="footer-links">
+              <li><a href="./work.html">Selected Work</a></li>
+              <li><a href="./studio.html">Studio</a></li>
+              <li><a href="./services.html">Capabilities</a></li>
+              <li><a href="./contact.html">Contact</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-col-label">Connect</div>
+            <ul class="footer-links">
+              <li>
+                <a
+                  href="https://www.behance.net/wittyvillain"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Behance ↗</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://instagram.com/itchvisuals"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Instagram (@itchvisuals) ↗</a
+                >
+              </li>
+              <li>
+                <a href="mailto:Itchvisuals@gmail.com">Itchvisuals@gmail.com</a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-col-label">Studio Info</div>
+            <p class="footer-info-text">
+              Egypt / GCC — Worldwide<br />
+              Bilingual: English & Arabic<br />
+              Project-based collaborations
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span class="mono-label"
+            >© 2026 itch VISUALS — اتش فيجوالز. All rights reserved.</span
+          >
+          <a href="#top" class="footer-top-btn">Back to Top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Case Study Quick-View Sheet -->
+    <div
+      class="case-modal"
+      id="caseModal"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="caseModalBarTitle"
+    >
+      <div class="case-modal-bar">
+        <span class="mono-label" id="caseModalBarTitle">Case Study</span>
+        <button type="button" class="case-modal-close" id="caseModalClose">
+          Close [ESC]
+        </button>
+      </div>
+      <div class="case-modal-body" id="caseModalBody"></div>
+    </div>
+
+    <!-- GSAP + ScrollTrigger -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"
+      defer
+    ></script>
+    <script type="module" src="./assets/main.js"></script>
+  </body>
 </html>

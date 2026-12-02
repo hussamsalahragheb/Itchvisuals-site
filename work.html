@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Selected Work — itch VISUALS</title>
+    <meta
+      name="description"
+      content="Explore authentic brand identity, art direction, and packaging case studies by itch VISUALS."
+    />
+    <meta name="theme-color" content="#080808" />
+    <link rel="icon" href="./new-logo.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/design-system.css" />
+    <link rel="stylesheet" href="./assets/pages.css" />
+  </head>
+  <body id="top">
+    <div class="intro-curtain" id="introCurtain" aria-hidden="true">
+      <div class="intro-curtain-inner">
+        <div class="intro-logo-crop">
+          <img src="./new-logo.png" alt="" />
+        </div>
+        <div class="intro-bar"></div>
+      </div>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+      <div class="container nav-inner">
+        <a href="./index.html" class="brand-logo-link" aria-label="itch VISUALS Home">
+          <img src="./new-logo.png" alt="itch VISUALS — اتش فيجوالز" class="brand-logo-img" />
+        </a>
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="./work.html" class="nav-link is-active">Work</a></li>
+            <li><a href="./studio.html" class="nav-link">Studio</a></li>
+            <li><a href="./services.html" class="nav-link">Services</a></li>
+            <li><a href="./contact.html" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-cta-group">
+          <span class="availability-pill"><span class="availability-dot" aria-hidden="true"></span>Available for Q2/Q3</span>
+          <a href="./contact.html" class="nav-inquire-btn">Start a Project ↗</a>
+        </div>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+          <span>Menu</span>
+          <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <nav aria-label="Mobile Navigation">
+        <ul class="mobile-nav-list">
+          <li class="mobile-nav-item"><a href="./work.html" class="mobile-nav-link"><span>Work</span><span class="mobile-nav-index">01</span></a></li>
+          <li class="mobile-nav-item"><a href="./studio.html" class="mobile-nav-link"><span>Studio</span><span class="mobile-nav-index">02</span></a></li>
+          <li class="mobile-nav-item"><a href="./services.html" class="mobile-nav-link"><span>Services</span><span class="mobile-nav-index">03</span></a></li>
+          <li class="mobile-nav-item"><a href="./contact.html" class="mobile-nav-link"><span>Contact</span><span class="mobile-nav-index">04</span></a></li>
+        </ul>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <span class="mono-label">Direct Inquiry</span>
+        <a href="mailto:Itchvisuals@gmail.com" class="mobile-drawer-email">Itchvisuals@gmail.com</a>
+        <div class="mobile-drawer-socials">
+          <a href="https://www.behance.net/wittyvillain" target="_blank" rel="noopener noreferrer">Behance ↗</a>
+          <a href="https://instagram.com/itchvisuals" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <span class="section-index">01 / Portfolio Archive</span>
+          <h1 class="page-hero-title">Selected <span class="accent">Work.</span></h1>
+          <p class="page-hero-lead">
+            Authentic brand worlds, custom typography, packaging, and editorial art direction sourced directly from our Behance archive.
+          </p>
+        </div>
+      </section>
+
+      <section class="editorial-band">
+        <div class="container">
+          <div class="filter-bar">
+            <div class="filter-pills" role="group" aria-label="Filter projects by discipline">
+              <button type="button" class="filter-pill is-active" data-filter="All">All</button>
+              <button type="button" class="filter-pill" data-filter="Brand">Branding</button>
+              <button type="button" class="filter-pill" data-filter="Art Direction">Art Direction</button>
+              <button type="button" class="filter-pill" data-filter="Packaging">Packaging</button>
+              <button type="button" class="filter-pill" data-filter="Campaign">Campaign</button>
+            </div>
+            <span class="mono-label" id="workCountLabel">Showing 06 of 06 Projects</span>
+          </div>
+
+          <div class="case-gallery-editorial" id="workArchiveGrid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <span class="section-index">Start a Conversation</span>
+        <h2 class="contact-headline">Got Something Good?<br />Let's Make It <span class="accent">Unignoreable.</span></h2>
+        <div class="contact-cta-row">
+          <a href="mailto:Itchvisuals@gmail.com" class="contact-email-link">Itchvisuals@gmail.com</a>
+          <div class="contact-cta-actions">
+            <button type="button" class="btn-ghost" id="copyEmailBtn">Copy Email</button>
+            <a href="./contact.html" class="btn-primary">Start a Project →</a>
+            <span class="copy-feedback" id="copyFeedback" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span class="mono-label">© 2026 itch VISUALS — اتش فيجوالز. All rights reserved.</span>
+          <a href="#top" class="footer-top-btn">Back to Top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+    <script type="module" src="./assets/work.js"></script>
+  </body>
+</html>
